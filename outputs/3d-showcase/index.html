@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="從不同角度欣賞 ARASHI 5×20 復古巴士模型。">
+  <title>ARASHI 5×20 復古巴士</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./assets/vendor/model-viewer.min.js"></script>
+  <script type="module" src="./viewer.js"></script>
+</head>
+<body>
+  <main class="showcase">
+    <header class="product">
+      <p class="eyebrow">3D 商品展示</p>
+      <h1><span class="model-name" lang="en">ARASHI <span class="edition">5×20</span></span>復古巴士</h1>
+      <p class="description">粉紅車頂、淺藍窗框與金球皇冠。旋轉模型，近看復古巴士的車身細節。</p>
+    </header>
+    <figure class="viewer">
+      <div class="stage">
+        <model-viewer
+          id="bus-viewer"
+          src="./assets/models/retro-bus.glb"
+          alt="粉紅車頂、淺藍窗框及棕色車身的 ARASHI 5×20 復古巴士模型"
+          aria-describedby="viewer-help"
+          camera-controls
+          disable-pan
+          disable-tap
+          touch-action="none"
+          interaction-prompt="none"
+          camera-orbit="35deg 68deg auto"
+          environment-image="neutral"
+          tone-mapping="neutral"
+          shadow-intensity="0.8"
+          loading="eager">
+          <span slot="progress-bar" class="loading" id="viewer-loading" role="status">載入模型中…</span>
+        </model-viewer>
+        <p class="viewer-error" id="viewer-error" role="status" hidden>模型暫時無法顯示，請重新整理頁面。</p>
+      </div>
+      <figcaption id="viewer-help">拖曳旋轉 · 滾輪或雙指縮放</figcaption>
+    </figure>
+    <section class="studio" aria-labelledby="studio-title">
+      <h2 id="studio-title">攝影棚調整</h2>
+      <div class="studio-grid">
+        <label class="studio-field">
+          環境光
+          <select id="studio-environment">
+            <option value="neutral">中性棚光</option>
+            <option value="legacy">經典棚光</option>
+          </select>
+        </label>
+        <label class="studio-field">
+          色調映射
+          <select id="studio-tone">
+            <option value="neutral">Neutral</option>
+            <option value="aces">ACES Filmic</option>
+            <option value="agx">AgX</option>
+            <option value="reinhard">Reinhard</option>
+          </select>
+        </label>
+        <div class="studio-field">
+          <div class="studio-range-label">
+            <label for="studio-shadow">陰影強度</label>
+            <output id="studio-shadow-value" for="studio-shadow">80%</output>
+          </div>
+          <input id="studio-shadow" type="range" min="0" max="100" step="1" value="80" aria-valuetext="80%">
+        </div>
+        <label class="studio-toggle">
+          <input id="studio-rotate" type="checkbox" aria-describedby="studio-motion-help">
+          自動旋轉
+        </label>
+      </div>
+      <p class="studio-note" id="studio-motion-help" hidden>已依照系統的減少動態效果設定關閉自動旋轉。</p>
+    </section>
+  </main>
+</body>
+</html>
